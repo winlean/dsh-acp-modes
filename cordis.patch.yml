@@ -1,0 +1,64 @@
+- insert:
+    - id: acp-modes
+      name: dsh-acp-modes
+      config:
+        modes:
+          - preset: antigravity-acp
+            provider: antigravity-acp
+            model: antigravity
+            displayName: Google Antigravity (ACP)
+            modelName: Antigravity CLI
+            command: ~/.local/bin/agy
+            args:
+              - acp
+              - --process-per-session
+            permission: ask
+            permissionModes:
+              read-only: default
+              workspace-write: accept-edits
+              auto: auto
+              danger-full-access: auto
+              custom: default
+            supportsImages: true
+            mcpTools:
+              - mcp__*
+            env: {}
+          - preset: codex-acp
+            provider: codex-acp
+            model: codex
+            displayName: OpenAI Codex (ACP)
+            modelName: Codex CLI
+            modelsFile: ~/.codex/models_cache.json
+            command: ~/.local/bin/codex-acp
+            args: []
+            permission: ask
+            permissionModes:
+              read-only: read-only
+              workspace-write: workspace-write
+              auto: agent
+              danger-full-access: agent-full-access
+            supportsImages: true
+            mcpTools:
+              - mcp__*
+            env: {}
+        clientModes:
+          - preset: antigravity-acp
+            provider: antigravity-acp
+          - preset: codex-acp
+            provider: codex-acp
+    - id: preset-antigravity-acp
+      name: "@deepseek-ai/dsh-agent-preset"
+      config:
+        id: antigravity-acp
+        name: Antigravity (ACP)
+        description: Hands prompts, model, and tools to the local Antigravity CLI via ACP; pick the model and thinking level that CLI offers. / 由本机 Antigravity CLI 接管提示词、模型与工具，可在模型选择器中分别选择该 CLI 提供的模型与思考强度。
+        order: 20
+        plugins: []
+    - id: preset-codex-acp
+      name: "@deepseek-ai/dsh-agent-preset"
+      config:
+        id: codex-acp
+        name: Codex (ACP)
+        description: Hands prompts, model, and tools to the local Codex CLI through its ACP adapter; pick the model and thinking level it offers. / 通过 ACP 适配器由本机 Codex CLI 接管提示词、模型与工具，可分别选择它提供的模型与思考强度。
+        order: 21
+        plugins: []

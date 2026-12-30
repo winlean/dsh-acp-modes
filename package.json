@@ -1,0 +1,53 @@
+{
+  "name": "dsh-acp-modes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fixed DSH ACP modes backed by external Agent Client Protocol CLIs (Antigravity and Codex adapters), with an optional session-scoped DSH MCP tool bridge",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "acp-session.js",
+    "elicitation.js",
+    "file-links.js",
+    "prompt.js",
+    "read-only-command.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "mcp-bridge.js",
+    "mcp-server.js"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.4.0-alpha.1"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "1.4.0",
+    "@deepseek-ai/schemastery": "~3.20.1",
+    "@modelcontextprotocol/server": "2.2.0",
+    "zod": "4.6.6"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
